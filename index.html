@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tre Construction & Development, Inc. | Houston General Contractor</title>
+  <meta name="description" content="Tre Construction & Development, Inc. is a Houston-based general contractor serving residential and commercial clients with construction coordination, remodels, build-outs, additions, and development projects." />
+
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --surface: #ffffff;
+      --ink: #171512;
+      --muted: #6f685e;
+      --line: #ded6c8;
+      --soft: #fbf8f2;
+      --dark: #1d1a16;
+      --gold: #b8894f;
+      --gold-dark: #8a5d2f;
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.13);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 240, 232, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 18px;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      background: var(--dark);
+      color: #fff;
+      padding: 11px 17px;
+      border-radius: 999px;
+      font-weight: 850;
+    }
+
+    .hero {
+      padding: 88px 0 70px;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(184, 137, 79, 0.24), transparent 34%),
+        linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.75);
+      color: var(--gold-dark);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 86px);
+      line-height: 0.88;
+      letter-spacing: -0.08em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 650px;
+      margin: 24px 0 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 900;
+      border: 1px solid var(--dark);
+    }
+
+    .btn.primary {
+      background: var(--dark);
+      color: white;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--dark);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .photo-placeholder {
+      min-height: 310px;
+      background:
+        linear-gradient(135deg, rgba(29,26,22,0.78), rgba(29,26,22,0.38)),
+        repeating-linear-gradient(45deg, #d8c7ad 0 10px, #c7b08e 10px 20px);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .photo-placeholder strong {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .photo-placeholder span {
+      margin-top: 10px;
+      color: rgba(255,255,255,0.76);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .stat {
+      padding: 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 17px;
+      margin: 18px 0 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .card .num {
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 12px 0 0;
+      font-size: 15px;
+    }
+
+    .dark-band {
+      background: var(--dark);
+      color: white;
+    }
+
+    .dark-band .section-head p,
+    .dark-band .card p {
+      color: rgba(255,255,255,0.68);
+    }
+
+    .dark-band .card {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .service-menu {
+      display: grid;
+      gap: 10px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .service-menu a {
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .service-detail {
+      display: grid;
+      gap: 14px;
+    }
+
+    .wide-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+    }
+
+    .wide-card h3 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .wide-card p {
+      color: var(--muted);
+      margin: 12px 0 0;
+    }
+
+    .bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 170px;
+    }
+
+    .step span {
+      color: var(--gold-dark);
+      font-weight: 950;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .step strong {
+      display: block;
+      margin-top: 18px;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+
+    .gallery-main,
+    .gallery-small {
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(29,26,22,0.45), rgba(29,26,22,0.08)),
+        repeating-linear-gradient(45deg, #d8c7ad 0 10px, #c7b08e 10px 20px);
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+      color: white;
+    }
+
+    .gallery-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .gallery-small {
+      min-height: 173px;
+    }
+
+    .gallery strong {
+      font-size: 22px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(36px, 5vw, 60px);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 15px;
+      background: var(--soft);
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit {
+      border: 0;
+      background: var(--dark);
+      color: white;
+      border-radius: 999px;
+      padding: 15px 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .services-list,
+      .contact-box,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .service-menu {
+        position: static;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Tre Construction & Development home">
+        <span class="mark">T</span>
+        <span>Tre Construction</span>
+      </a>
+
+```
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact" class="nav-cta">Request Bid</a>
+  </div>
+</div>
+```
+
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Houston + Surrounding Areas</div>
+        <h1>General contracting from plans to finished work.</h1>
+        <p>
+          Tre Construction & Development, Inc. is a Houston-based general contractor serving residential and commercial clients. We coordinate the trades, bids, schedules, materials, and jobsite details needed to move construction projects from plan to completion.
+        </p>
+
+```
+    <div class="actions">
+      <a class="btn primary" href="#contact">Request Bid</a>
+      <a class="btn secondary" href="#services">View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="photo-placeholder">
+      <strong>Residential. Commercial. Development.</strong>
+      <span>Project coordination for homeowners, business owners, investors, developers, and property owners.</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>GC</strong>
+        <span>project oversight</span>
+      </div>
+      <div class="stat">
+        <strong>Both</strong>
+        <span>residential + commercial</span>
+      </div>
+      <div class="stat">
+        <strong>Houston</strong>
+        <span>service area</span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What We Do</div>
+        <h2>Construction has a lot of moving parts. We manage the movement.</h2>
+        <p>
+          From residential remodels and additions to commercial build-outs and investor projects, Tre Construction helps clients manage the details that make construction move: trades, schedules, materials, bids, site coordination, and completion.
+        </p>
+      </div>
+
+```
+  <div class="grid-3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>Plan + scope review</h3>
+      <p>We review the project direction, drawings, site needs, photos, and goals so the work can be priced and planned correctly.</p>
+    </div>
+
+    <div class="card">
+      <div class="num">02</div>
+      <h3>Trade coordination</h3>
+      <p>We coordinate the right trade contractors in the right order, helping the project avoid delays, confusion, and missed steps.</p>
+    </div>
+
+    <div class="card">
+      <div class="num">03</div>
+      <h3>Jobsite oversight</h3>
+      <p>We help keep communication, materials, scheduling, and project flow aligned from bid to completion.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section id="services" class="dark-band">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Services</div>
+        <h2>General contracting for residential, commercial, and development projects.</h2>
+        <p>
+          Tre Construction is best suited for projects that require multiple trades, planning, coordination, and professional project oversight.
+        </p>
+      </div>
+
+```
+  <div class="grid-3">
+    <div class="card">
+      <div class="num">Residential</div>
+      <h3>Builds, remodels + additions</h3>
+      <p>Residential construction, home renovations, additions, garage conversions, and plan-based improvement projects.</p>
+    </div>
+
+    <div class="card">
+      <div class="num">Commercial</div>
+      <h3>Build-outs + improvements</h3>
+      <p>Commercial renovations, tenant improvements, office updates, retail spaces, and small business build-outs.</p>
+    </div>
+
+    <div class="card">
+      <div class="num">Development</div>
+      <h3>Investor + developer support</h3>
+      <p>Construction coordination for investor properties, property improvements, plan-based builds, and development-related projects.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section>
+    <div class="wrap services-list">
+      <div class="service-menu">
+        <a href="#general">General Contracting</a>
+        <a href="#residential">Residential Construction</a>
+        <a href="#commercial">Commercial Construction</a>
+        <a href="#development">Development Support</a>
+      </div>
+
+```
+  <div class="service-detail">
+    <div id="general" class="wide-card">
+      <h3>General Contracting</h3>
+      <p>
+        Full project coordination for construction jobs that require planning, trade management, materials, scheduling, site communication, and oversight.
+      </p>
+      <div class="bullets">
+        <span class="pill">project oversight</span>
+        <span class="pill">trade coordination</span>
+        <span class="pill">bid planning</span>
+        <span class="pill">scheduling</span>
+        <span class="pill">materials coordination</span>
+      </div>
+    </div>
+
+    <div id="residential" class="wide-card">
+      <h3>Residential Construction</h3>
+      <p>
+        Residential projects for homeowners, property owners, investors, and developers across Houston and surrounding areas.
+      </p>
+      <div class="bullets">
+        <span class="pill">home renovations</span>
+        <span class="pill">additions</span>
+        <span class="pill">garage conversions</span>
+        <span class="pill">new builds</span>
+        <span class="pill">investor remodels</span>
+      </div>
+    </div>
+
+    <div id="commercial" class="wide-card">
+      <h3>Commercial Construction</h3>
+      <p>
+        Commercial build-outs and property improvements for business owners, landlords, property managers, and commercial clients.
+      </p>
+      <div class="bullets">
+        <span class="pill">tenant improvements</span>
+        <span class="pill">office renovations</span>
+        <span class="pill">retail build-outs</span>
+        <span class="pill">property improvements</span>
+        <span class="pill">commercial remodels</span>
+      </div>
+    </div>
+
+    <div id="development" class="wide-card">
+      <h3>Development Support</h3>
+      <p>
+        Support for investors, developers, and property owners who need construction coordination from plans, scope, and bid planning through execution.
+      </p>
+      <div class="bullets">
+        <span class="pill">plan-based projects</span>
+        <span class="pill">urban infill</span>
+        <span class="pill">property improvements</span>
+        <span class="pill">developer coordination</span>
+        <span class="pill">repeat investor work</span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Process</div>
+        <h2>A clearer path from first conversation to completed project.</h2>
+        <p>
+          The right process protects the project before the first trade arrives. We start with scope, plans, photos, site details, and project goals before preparing the bid.
+        </p>
+      </div>
+
+```
+  <div class="process">
+    <div class="step">
+      <span>01</span>
+      <strong>Request bid</strong>
+      <p>Send project details, location, photos, plans, budget range, and desired timeline.</p>
+    </div>
+
+    <div class="step">
+      <span>02</span>
+      <strong>Review scope</strong>
+      <p>We review the work needed, project conditions, and which trades may be involved.</p>
+    </div>
+
+    <div class="step">
+      <span>03</span>
+      <strong>Coordinate pricing</strong>
+      <p>Trade pricing, materials, schedule needs, and project requirements are organized.</p>
+    </div>
+
+    <div class="step">
+      <span>04</span>
+      <strong>Prepare bid</strong>
+      <p>A project bid is prepared based on the available scope, drawings, and site information.</p>
+    </div>
+
+    <div class="step">
+      <span>05</span>
+      <strong>Build + manage</strong>
+      <p>Once approved, the trades, schedule, materials, and jobsite flow are coordinated.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Projects</div>
+        <h2>Built around proof, progress, and finished work.</h2>
+        <p>
+          Project photos, plan sets, jobsite progress, before-and-after images, and completed work can be added here as the portfolio is organized.
+        </p>
+      </div>
+
+```
+  <div class="gallery">
+    <div class="gallery-main">
+      <strong>Finished project photo placeholder</strong>
+    </div>
+
+    <div class="gallery-side">
+      <div class="gallery-small">
+        <strong>Plan-based project placeholder</strong>
+      </div>
+
+      <div class="gallery-small">
+        <strong>Jobsite progress placeholder</strong>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-box">
+      <div>
+        <div class="eyebrow">Request Bid</div>
+        <h2>Tell us what you’re building.</h2>
+        <p class="section-head p">
+          For the most accurate bid review, include your project address or area, photos, plans if available, budget range, and desired timeline.
+        </p>
+        <p class="note">
+          Tre Construction & Development, Inc. serves Houston and surrounding areas. Licensed / registered where required and insured. Trade-specific work is coordinated with qualified trade professionals as needed.
+        </p>
+      </div>
+
+```
+  <form action="mailto:trejo.rick@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="tel" name="phone" placeholder="Phone" required />
+    <input type="email" name="email" placeholder="Email" />
+
+    <select name="project_type" required>
+      <option value="">Project type</option>
+      <option>Residential construction</option>
+      <option>Commercial construction</option>
+      <option>Remodel / renovation</option>
+      <option>Addition / expansion</option>
+      <option>Investor / developer project</option>
+      <option>Not sure yet</option>
+    </select>
+
+    <select name="budget_range">
+      <option value="">Budget range</option>
+      <option>Under $10k</option>
+      <option>$10k–$25k</option>
+      <option>$25k–$50k</option>
+      <option>$50k–$100k</option>
+      <option>$100k+</option>
+      <option>Not sure yet</option>
+    </select>
+
+    <input type="text" name="location" placeholder="Project location / area" />
+    <textarea name="message" placeholder="Describe the project. Include whether you have plans, photos, desired timeline, or existing conditions."></textarea>
+
+    <button class="submit" type="submit">Submit Bid Request</button>
+  </form>
+</div>
+```
+
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Tre Construction & Development, Inc.</span>
+      <span>Houston and Surrounding Areas · Residential + Commercial General Contracting</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
